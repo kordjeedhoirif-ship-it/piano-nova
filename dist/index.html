@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101022">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Piano Nova — Interactive Piano Practice · MIDI, MusicXML &amp; Microphone</title>
+<meta name="description" content="Learn piano with 213 playable pieces, falling notes, sheet music, guided fingering and microphone or MIDI input. Practice in English or French, online or offline.">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="media/icon180.png">
+<meta name="apple-mobile-web-app-title" content="Piano Nova">
+<link rel="icon" href="media/nova.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nova.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="brand"><img alt="" src="media/nova.svg" width="36" height="36"><b>Piano <em>Nova</em></b></div>
+  <nav aria-label="Navigation">
+    <button id="home16" data-i="home16">Accueil</button>
+    <button id="learn16" data-i="guided">Apprendre</button>
+    <button id="studio" class="selected" data-i="piano">Studio</button>
+    <button id="songs" data-i="library">Bibliothèque</button>
+    <button id="mobileImport" data-i="upload">Importer</button>
+    <button id="history" data-i="chart">Progression</button>
+  </nav>
+  <div class="actions">
+    <button id="import" class="pill primary" data-i="upload">Importer</button>
+    <i class="sep"></i>
+    <button id="lang17" aria-label="English / Français">EN</button><button id="input" class="square" title="Micro et clavier MIDI" aria-label="Micro et clavier MIDI" data-i="mic"></button>
+    <button id="options" class="square" title="Réglages et aide" aria-label="Réglages et aide" data-i="gear"></button>
+  </div>
+</header>
+<section class="songbar"><div id="ambience"></div>
+ <div class="toprow">
+  <button class="track" id="track" title="Changer de morceau">
+   <span id="art" class="cover"></span>
+   <span class="tracktxt"><strong><span id="title"></span><i data-i="down"></i></strong><span id="artist"></span></span>
+  </button>
+  <div class="hands">
+   <button id="left" aria-pressed="true" title="Activer ou couper la main gauche"><i data-i="hand"></i><span>Main </span>gauche</button>
+   <button id="right" aria-pressed="true" title="Activer ou couper la main droite"><i data-i="hand"></i><span>Main </span>droite</button>
+  </div>
+  <div class="modeblock"><button id="layout" class="pill" aria-label="Affichage de la partition"></button><button id="mode" class="pill"></button>
+   <button id="quickMic" class="square" aria-label="Micro et MIDI" data-i="mic"></button>
+   <button id="orient" aria-label="Passer en paysage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M18 11v2"/></svg><span>Paysage</span></button>
+   <button id="quick" class="square" aria-label="Menu du studio" data-i="gear"></button>
+   <button class="square" id="full" title="Plein écran" aria-label="Plein écran" data-i="expand"></button>
+  </div>
+ </div>
+ <div class="scrub"><time id="elapsed">0:00</time><input type="range" min="0" max="1" value="0" step="any" id="position" aria-label="Position dans le morceau"><time id="total"></time></div>
+</section>
+<section class="lessonbar" aria-label="Suivi du morceau">
+ <button id="prevMeasure" aria-label="Mesure précédente" data-i="back"></button><span id="measure"></span><button id="nextMeasure" aria-label="Mesure suivante" data-i="next"></button>
+ <div class="streak" id="streak"></div>
+ <button id="hint" aria-label="Écouter les notes attendues" data-i="volume">Indice</button>
+ <button id="readZoom" aria-label="Zoom de partition" data-i="zoom"></button>
+</section>
+<main id="stage" aria-label="Piano interactif">
+<div id="sheetstaff" hidden><canvas id="notation" aria-label="Partition synchronisée avec la lecture"></canvas></div>
+ <div id="roll"><canvas id="sheet" aria-label="Notes à jouer, main gauche en bleu et main droite en orange"></canvas><div class="line"></div></div>
+ <div class="overlay"><div id="feedback" aria-live="assertive" hidden></div></div>
+ <button id="micstate" aria-label="Régler le micro" hidden><i></i><span id="micname">Écoute</span></button>
+ <div id="chordtext" hidden></div>
+ <a id="sourceLink" href="#" hidden rel="noopener noreferrer" target="_blank" aria-label="Voir la partition source"><i data-i="paper"></i>Source</a>
+ <div id="guide16" hidden></div><div id="keys" aria-label="Clavier de piano"></div>
+</main>
+<footer>
+  <div class="status" id="status" aria-live="polite"></div>
+  <div class="transport">
+    <button class="square" id="reset" data-i="restart" title="Revenir au début" aria-label="Revenir au début"></button>
+    <button class="square" id="back" data-i="back" title="Note précédente" aria-label="Note précédente"></button>
+    <button id="play" title="Lecture" aria-label="Lecture" data-i="play"></button>
+    <button class="square" id="next" data-i="next" title="Note suivante" aria-label="Note suivante"></button>
+    <button class="square" id="loop" data-i="loop" title="Répéter le morceau" aria-label="Répéter le morceau" aria-pressed="false"></button>
+  </div>
+  <div class="extras">
+    <button class="pill" id="speed" title="Vitesse de lecture" aria-label="Vitesse de lecture"></button>
+    <button class="square" id="metro" data-i="metro" title="Métronome" aria-label="Métronome" aria-pressed="false"></button>
+    <button class="square" id="keysize" data-i="zoom" title="Agrandir les touches" aria-label="Agrandir les touches" aria-pressed="false"></button>
+    <button class="square" id="sound" data-i="volume" title="Volume" aria-label="Volume"></button>
+  </div>
+</footer>
+</div>
+<button id="exitScene" hidden aria-label="Quitter le mode immersif" data-i="shrink">Quitter</button><dialog id="dialog"><div id="panel"></div></dialog>
+<div id="popup" hidden></div>
+<div role="status" id="toast"></div>
+<input type="file" id="file" hidden accept=".musicxml,.mxl,.xml,.pdf,image/*,.mid,.midi,.wav,.mp3,.ogg,.aac,.m4a,.flac,.aif,.aiff,.opus,audio/*">
+<script type="module" src="app.js"></script>
+</body></html>

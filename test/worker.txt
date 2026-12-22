@@ -1,0 +1,48 @@
+const root=self.registration.scope
+const urls=new Set(files.map(f=>new URL(f,root).href))
+const home=new URL('index.html',root).href
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(version)
+ const queue=[...urls]
+ async function fetchNext(){
+  while(queue.length){
+   const url=queue.shift(),res=await fetch(url,{cache:'reload',redirect:'error'})
+   if(!res.ok||res.status!==200||url!==home&&res.headers.get('Content-Type')?.includes('text/html'))throw Error('Missing asset')
+   if(url===home&&!(await res.clone().text()).includes('id="stage"'))throw Error('Invalid shell')
+   await cache.put(url,res)
+  }
+ }
+ await Promise.all(Array.from({length:5},fetchNext))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await self.clients.claim()
+ for(const name of await caches.keys())if(name.startsWith('nova-pack-')&&name!==version)await caches.delete(name)
+})()))
+self.addEventListener('message',e=>{
+ if(e.data==='check'&&e.ports[0])e.waitUntil((async()=>{
+  const keys=new Set((await (await caches.open(version)).keys()).map(r=>r.url))
+  e.ports[0].postMessage([...urls].every(u=>keys.has(u)))
+ })())
+})
+self.addEventListener('fetch',event=>{
+ const req=event.request
+ if(req.method!=='GET'||req.headers.has('Range'))return
+ const target=new URL(req.url)
+ if(req.mode==='navigate')target.search=''
+ const key=target.href===root?home:target.href
+ if(!urls.has(key))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(version)
+  if(key.includes('/media/')||key.includes('/vendor/')){
+   const hit=await cache.match(key)
+   if(hit)return hit
+  }
+  try{return await fetch(req)}
+  catch(err){
+   const fallback=await cache.match(key)
+   if(fallback)return fallback
+   throw err
+  }
+ })())
+})
