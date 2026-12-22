@@ -1,6 +1,6 @@
-# Piano Nova · Interactive piano practice
+# Piano Nova · Interactive piano learning with MIDI and sheet music
 
-Learn a piece one note at a time in your browser. Piano Nova pairs **falling notes** with synchronized **sheet music** and waits for you to play the right keys. Play on a touchscreen, connect a MIDI keyboard or use a microphone with an acoustic piano.
+Learn piano in your browser with **falling notes**, synchronized **sheet music** and real-time note feedback. Guided practice waits for the correct keys before advancing. Use the virtual piano on your phone, connect a digital keyboard with **Web MIDI** or try **microphone pitch detection** with an acoustic piano.
 
 **213 built-in pieces and studies** · **English and French** · **Desktop and mobile** · **Offline practice**
 
@@ -15,7 +15,7 @@ Learn a piece one note at a time in your browser. Piano Nova pairs **falling not
 
 Use the language switch or Settings to change the interface. On browsers without native full screen, the studio hides its surrounding menus. Browser controls may remain visible.
 
-## Discover the library
+## Piano songs, MIDI files and MusicXML scores
 
 Filter by genre or difficulty, save favorites and bring your own MIDI or MusicXML scores. The latest 13 accompaniment studies include *Billie Jean*, *Smooth Operator*, *Purple Rain* and *Yesterday*.
 
@@ -23,7 +23,7 @@ Filter by genre or difficulty, save favorites and bring your own MIDI or MusicXM
 
 Popular titles are short educational accompaniments. Official scores and original recordings are not included. External sheet music editions may require purchase.
 
-## Run locally
+## Run the piano app locally
 
 Serve the static app with Python 3. No package installation or build step is required.
 
