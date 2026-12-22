@@ -1,5 +1,7 @@
 # Piano Nova · Interactive piano learning with MIDI and sheet music
 
+**[Play Piano Nova in your browser →](https://kordjeedhoirif-ship-it.github.io/piano-nova/)** · No installation required
+
 Learn piano in your browser with **falling notes**, synchronized **sheet music** and real-time note feedback. Guided practice waits for the correct keys before advancing. Use the virtual piano on your phone, connect a digital keyboard with **Web MIDI** or try **microphone pitch detection** with an acoustic piano.
 
 **213 built-in pieces and studies** · **English and French** · **Desktop and mobile** · **Offline practice**
